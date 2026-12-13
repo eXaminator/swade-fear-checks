@@ -3,12 +3,13 @@ import { rollAndWait, waitForDice } from './dice.ts';
 import { rollRunningDie } from './rolls.ts';
 import { statusById, toggleStatus } from './statuses.ts';
 import { FEAR_MODIFIERS, fearModifierItem } from './modifiers.ts';
-import { fearTable, phobiaFor } from './table.ts';
+import { customTableEffects, fearTable, isStandardTable, phobiaFor } from './table.ts';
 
 /**
  * Resolving a failed Fear check (the macros "Fear: Nausea" and "Fear: Terror"). The consequences follow the Fear
- * rules of the core rules; the Fear Table is chosen in src/table.ts, its result text is shown by the table's own
- * chat card, the module only applies what the result means (by row, for tables laid out like the core rules' one).
+ * rules of the core rules; the Fear Table is chosen in src/table.ts. With a table, its result text is shown by the
+ * table's own chat card and the module applies what the result means (by row, for tables laid out like the core rules'
+ * one). Without a table the module rolls itself on the rows of the core rules (FEAR_ROWS) and only names the result.
  */
 
 const loc = (key: string) => game.i18n.localize(key);
@@ -38,6 +39,20 @@ const TABLE_EFFECTS = [
 
 type TableEffect = (typeof TABLE_EFFECTS)[number];
 
+/** The upper end of each row's range when there is no table (as in the core rules: ≤3, 4–6 … 20–21, 22+). */
+const FEAR_ROWS: [number, TableEffect][] = [
+    [3, 'adrenaline'],
+    [6, 'distracted'],
+    [9, 'vulnerable'],
+    [12, 'shaken'],
+    [13, 'markOfFear'],
+    [15, 'frightened'],
+    [17, 'panicked'],
+    [19, 'minorPhobia'],
+    [21, 'majorPhobia'],
+    [Infinity, 'heartAttack'],
+];
+
 async function applyStatus(actor: any, id: string): Promise<string | null> {
     const status = statusById(id);
     if (!status) return null;
@@ -64,14 +79,12 @@ function term(value: number, label: string): string {
 /**
  * Rolls on the Fear Table: d20 plus the creature's Fear penalty and further bonuses (Critical Failure on Terror,
  * Brave), then applies the result. Totals outside the table count as its first or last row.
+ * - No table (none chosen, no core rules module): the module rolls, applies the row and names it (no rules text).
+ * - A core rules table: its card shows the result, which is applied.
+ * - Another table chosen in the setting: its card shows the result, applied only if the setting says so.
  */
 async function rollFearTable(actor: any, bonuses: { value: number; label: string }[], lines: string[]) {
     const table: any = await fearTable();
-    if (!table) {
-        ui.notifications.warn('FEARCHECKS.NoTable', { localize: true });
-        lines.push(loc('FEARCHECKS.NoTable'));
-        return;
-    }
     const tableMods = FEAR_MODIFIERS
         .filter((m) => m.table)
         .map((m) => ({ item: fearModifierItem(actor, m), value: m.table! }))
@@ -79,6 +92,15 @@ async function rollFearTable(actor: any, bonuses: { value: number; label: string
         .map((m) => ({ value: m.value, label: m.item.name }));
     const formula = `1d20${[...bonuses, ...tableMods].map((b) => term(b.value, b.label)).join('')}`;
     const roll = await new Roll(formula).evaluate();
+
+    if (!table) {
+        const effect = FEAR_ROWS.find(([max]) => roll.total <= max)![1];
+        const name = loc(`FEARCHECKS.Result.${effect}`);
+        const flavor = `${loc('FEARCHECKS.FearTable')}: ${name}`;
+        await rollAndWait(() => roll.toMessage({ flavor, speaker: ChatMessage.getSpeaker({ actor }) }));
+        await applyTableEffect(actor, effect, null, lines);
+        return;
+    }
 
     const results = [...table.results].sort((a: any, b: any) => a.range[0] - b.range[0]);
     if (!results.length) return;
@@ -88,7 +110,8 @@ async function rollFearTable(actor: any, bonuses: { value: number; label: string
     await rollAndWait(() => table.draw({ roll, results: drawn, displayChat: true }));
 
     const index = results.findIndex((r: any) => r.id === drawn[0]?.id);
-    const effect = results.length === TABLE_EFFECTS.length ? TABLE_EFFECTS[index] : undefined;
+    const apply = isStandardTable(table) || customTableEffects();
+    const effect = apply && results.length === TABLE_EFFECTS.length ? TABLE_EFFECTS[index] : undefined;
     if (!effect) {
         lines.push(loc('FEARCHECKS.ApplyManually'));
         return;
@@ -96,7 +119,7 @@ async function rollFearTable(actor: any, bonuses: { value: number; label: string
     await applyTableEffect(actor, effect, table, lines, drawn[0]);
 }
 
-async function applyTableEffect(actor: any, effect: TableEffect, table: any, lines: string[], result?: any) {
+async function applyTableEffect(actor: any, effect: TableEffect, table: any | null, lines: string[], result?: any) {
     const add = (name: string | null) => name && lines.push(name);
     switch (effect) {
         case 'adrenaline':
@@ -137,7 +160,7 @@ async function applyTableEffect(actor: any, effect: TableEffect, table: any, lin
  */
 async function adrenalineSurge(actor: any, result: any): Promise<string> {
     const text = String(result?.description ?? result?.text ?? '');
-    const name = /^(?:<[^>]+>)*\s*([^:<]{3,40}):/.exec(text)?.[1]?.trim() || `${loc('SWADE.Joker')} +2`;
+    const name = /^(?:<[^>]+>)*\s*([^:<]{3,40}):/.exec(text)?.[1]?.trim() || loc('FEARCHECKS.Result.adrenaline');
     const changes = ['system.stats.globalMods.trait', 'system.stats.globalMods.damage'].map((key) => ({ key, type: 'add', value: '2' }));
     await actor.createEmbeddedDocuments('ActiveEffect', [
         {

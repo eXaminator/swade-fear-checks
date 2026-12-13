@@ -7,7 +7,19 @@
         "PenaltyHint": "The Fear penalty of the creature or scene (−2 adds 2 to the Fear Table roll).",
         "CriticalFailure": "Critical Failure",
         "Immune": "Immune to Fear ({source}).",
-        "NoTable": "No Fear Table found: it comes with the SWADE or Pathfinder core rules module.",
+        "FearTable": "Fear Table",
+        "Result": {
+            "adrenaline": "Adrenaline Surge",
+            "distracted": "Distracted",
+            "vulnerable": "Vulnerable",
+            "shaken": "Shaken",
+            "markOfFear": "The Mark of Fear",
+            "frightened": "Frightened",
+            "panicked": "Panicked",
+            "minorPhobia": "Minor Phobia",
+            "majorPhobia": "Major Phobia",
+            "heartAttack": "Heart Attack"
+        },
         "ApplyManually": "Apply the result by hand.",
         "Disabled": "Fear checks are switched off in the settings of SWADE Fear Checks.",
         "NoActor": "Choose a character you own.",
@@ -31,8 +43,12 @@
             },
             "Table": {
                 "Name": "Fear Table",
-                "Hint": "The table rolled on after a failed Fear check. Automatic: a world table named \"Fear Table\", else the one of the installed core rules (Pathfinder before SWADE).",
+                "Hint": "The table rolled on after a failed Fear check. Automatic: the table of the active core rules module (Pathfinder for Savage Worlds before SWADE); any other table must be chosen here. Without a table the module rolls d20 itself, applies the result and names it in chat.",
                 "Auto": "Automatic"
+            },
+            "CustomTableEffects": {
+                "Name": "Apply the results of a custom Fear Table",
+                "Hint": "Only for a table chosen above that is not the one of a core rules module. The results are recognised by their row alone, not by their text: the table must have exactly 10 rows in the order of the core rules (Adrenaline Surge, Distracted, Vulnerable, Shaken, The Mark of Fear, Frightened, Panicked, Minor Phobia, Major Phobia, Heart Attack). This cannot be configured. Switched off, only the table's result is shown and applied by hand."
             }
         }
     }

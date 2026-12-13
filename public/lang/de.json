@@ -7,7 +7,19 @@
         "PenaltyHint": "Der Furcht-Malus der Kreatur oder Szene (−2 addiert 2 zum Wurf auf die Furchttabelle).",
         "CriticalFailure": "Kritischer Fehlschlag",
         "Immune": "Immun gegen Furcht ({source}).",
-        "NoTable": "Keine Furchttabelle gefunden: Sie kommt mit dem Grundregel-Modul von SWADE oder Pathfinder.",
+        "FearTable": "Furchttabelle",
+        "Result": {
+            "adrenaline": "Adrenalinschub",
+            "distracted": "Abgelenkt",
+            "vulnerable": "Verwundbar",
+            "shaken": "Angeschlagen",
+            "markOfFear": "Mal der Furcht",
+            "frightened": "Verängstigt",
+            "panicked": "Panik",
+            "minorPhobia": "Leichte Phobie",
+            "majorPhobia": "Schwere Phobie",
+            "heartAttack": "Herzanfall"
+        },
         "ApplyManually": "Ergebnis bitte von Hand anwenden.",
         "Disabled": "Furchtproben sind in den Einstellungen von SWADE Fear Checks ausgeschaltet.",
         "NoActor": "Wähle einen eigenen Charakter.",
@@ -31,8 +43,12 @@
             },
             "Table": {
                 "Name": "Furchttabelle",
-                "Hint": "Die Tabelle, auf die nach einer misslungenen Furchtprobe gewürfelt wird. Automatisch: eine Welt-Tabelle namens „Fear Table“, sonst die der installierten Grundregeln (Pathfinder vor SWADE).",
+                "Hint": "Die Tabelle, auf die nach einer misslungenen Furchtprobe gewürfelt wird. Automatisch: die Tabelle des aktiven Grundregel-Moduls (Pathfinder for Savage Worlds vor SWADE); jede andere Tabelle muss hier gewählt werden. Ohne Tabelle würfelt das Modul selbst einen W20, wendet das Ergebnis an und nennt es im Chat.",
                 "Auto": "Automatisch"
+            },
+            "CustomTableEffects": {
+                "Name": "Ergebnisse einer eigenen Furchttabelle anwenden",
+                "Hint": "Nur für eine oben gewählte Tabelle, die nicht die eines Grundregel-Moduls ist. Die Ergebnisse werden allein an ihrer Zeile erkannt, nicht am Text: Die Tabelle muss genau 10 Zeilen in der Reihenfolge der Grundregeln haben (Adrenalinschub, Abgelenkt, Verwundbar, Angeschlagen, Mal der Furcht, Verängstigt, Panik, leichte Phobie, schwere Phobie, Herzanfall). Das ist nicht einstellbar. Ausgeschaltet wird nur das Tabellenergebnis gezeigt und von Hand angewendet."
             }
         }
     }
