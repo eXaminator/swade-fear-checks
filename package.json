@@ -5,7 +5,7 @@
     "description": "Fear checks for Savage Worlds Adventure Edition in Foundry VTT",
     "type": "module",
     "scripts": {
-        "dev": "vite",
+        "dev": "node --env-file-if-exists=.env.local scripts/dev.mjs",
         "build": "vite build",
         "deploy": "vite build && node --env-file-if-exists=.env.local scripts/deploy.mjs",
         "watch": "node --env-file-if-exists=.env.local scripts/watch.mjs",

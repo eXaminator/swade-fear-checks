@@ -9,7 +9,7 @@
   "scripts": {
     "dev": {
       "type": "service",
-      "command": "npm run deploy && npx vite --host 127.0.0.1 --port \"$PASEO_PORT\" --strictPort"
+      "command": "npm run deploy && npm run dev"
     },
     "deploy": {
       "command": "npm run deploy"
