@@ -1,0 +1,57 @@
+# SWADE Fear Checks
+
+Fear checks for [Savage Worlds Adventure Edition](https://gitlab.com/peginc/swade) in Foundry VTT: roll them, call for
+them from a creature and resolve a failed check, with the system's rolls or with Better Rolls 2.
+
+- **Fear Check action.** One Spirit roll per Fear penalty of the source (none, −1 … −6). It is added to actors
+  automatically (setting: none, player characters, plus Wild Card NPCs, or everyone) and marked as a favourite.
+- **Calls for Fear checks.** Creatures' Fear abilities get the action *Call for Fear Check* with the creature's penalty.
+  It posts a card to chat; its button rolls the Fear check of the selected tokens (or the player's character).
+- **After a failure.** *Fear: Nausea* and *Fear: Terror* (buttons on the roll card, actions of the Fear Check, macros)
+  apply the consequences: Shaken, Fatigue, Panicked (with an immediate running die roll), and a roll on the Fear Table
+  whose result is applied too (statuses, Phobia, Heart Attack, Adrenaline Surge). Results it cannot apply are named in
+  chat.
+- **Bonuses and penalties.** Brave, Timid and Fearless are recognised by their SWID. Any Active Effect can count for
+  Fear checks only: tick *Fear checks only* on its *Details* tab, and its Spirit modifiers are checked on Fear checks
+  and left out of every other Spirit roll, for example an effect given by a scene region.
+
+The journal *Fear Checks* in the compendium *Fear: Journals* explains it all. *Configure Settings → SWADE Fear Checks*
+switches it off (which also removes what the module added to actors) and chooses the Fear Table.
+
+The Fear Table, the Phobia Hindrance and the Fear rules come from a core rules module: *Savage Worlds Adventure
+Edition Core Rules* or *Pathfinder for Savage Worlds Core Rules*. A world table named "Fear Table" takes precedence.
+
+## Installation
+
+In Foundry's *Install Module* dialog, paste this manifest URL:
+
+```
+https://github.com/eXaminator/swade-fear-checks/releases/latest/download/module.json
+```
+
+Requires Foundry VTT v14 and SWADE 6.
+
+The latest build of `main` (not a release) is available as the pre-release *nightly*:
+`https://github.com/eXaminator/swade-fear-checks/releases/download/nightly/module.json`.
+
+## Development
+
+```sh
+npm ci
+npm run check   # type check
+npm run build   # into dist/
+```
+
+`npm run deploy` builds and copies the module to `$FOUNDRY_MODULES_DIR/swade-fear-checks`, `npm run watch` rebuilds it
+there on every change (copy `.env.example` to `.env.local`). Foundry keeps the compendiums of a running world open:
+deploy changed packs with the world stopped.
+
+## Releases
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/). On every push to `main`, release-please
+keeps a release PR up to date (version and `CHANGELOG.md`); merging it creates the release with `module.json` and
+`module.zip` attached. Every push to `main` also updates the pre-release `nightly`.
+
+## License
+
+[MIT](LICENSE)

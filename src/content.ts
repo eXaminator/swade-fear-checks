@@ -12,6 +12,9 @@ export const FEAR_SWID = 'fear-check';
 /** The action category of the check: Fear is part of the core rules' Adventure Toolkit. */
 export const FEAR_CATEGORY = 'Adventure Toolkit';
 
+/** The journal explaining the module (src/docs.ts), linked from the Fear Check's description. */
+export const FEAR_DOCS_JOURNAL = 'fearChecksGuide1';
+
 /** The system's default icon of actions. */
 export const SYSTEM_ACTION_ICON = 'systems/swade/assets/icons/action.svg';
 
@@ -79,8 +82,8 @@ export function fearRequestAction(moduleId: string, penalty: number) {
 }
 
 /** The description of the Fear Check item. */
-export function fearCheckDescription(_moduleId: string): string {
-    return '<p>Choose the Fear penalty of the source. After a failed check, run the action for its kind: Nausea or Terror.</p>';
+export function fearCheckDescription(moduleId: string): string {
+    return `<p>Choose the Fear penalty of the source. After a failed check, run the action for its kind: Nausea or Terror.</p><p>@UUID[Compendium.${moduleId}.${PACKS.journals}.JournalEntry.${FEAR_DOCS_JOURNAL}]{Fear Checks}</p>`;
 }
 
 /**

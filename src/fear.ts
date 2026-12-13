@@ -1,5 +1,5 @@
 import { MODULE_ID } from './constants';
-import { isLevelAction } from './content';
+import { FEAR_DOCS_JOURNAL, isLevelAction } from './content';
 import { fearCheckData, hasFearCheck, isFearCheck, MANAGED } from './item';
 import { applyFearEffects, loadBr2Actions, onBr2ActionsPopulated, renderFearEffectConfig } from './effects';
 import { FEAR_MODIFIERS, fearModifierItem } from './modifiers';
@@ -218,7 +218,8 @@ async function syncActor(actor: any) {
 
 /**
  * Fear checks the module added from an older version of its compendium (other actions) get the current actions and
- * description; name, image, category and favourite stay as the user left them.
+ * description; name, image, category and favourite stay as the user left them. Checks whose description lacks the
+ * link to the guide get the current description.
  */
 async function refreshManaged(items: any[]) {
     const data = fearCheckData();
@@ -227,7 +228,11 @@ async function refreshManaged(items: any[]) {
     for (const item of items) {
         if (!isFearCheck(item) || !item.getFlag(MODULE_ID, MANAGED)) continue;
         const current = Object.keys(item.system?.actions?.additional ?? {}).sort().join();
-        if (item._stats?.compendiumSource === source && current === keys) continue;
+        if (item._stats?.compendiumSource === source && current === keys) {
+            // Checks from before the guide existed get the description linking it.
+            if (!String(item.system?.description ?? '').includes(FEAR_DOCS_JOURNAL)) await item.update({ 'system.description': data.system.description });
+            continue;
+        }
         await item.update({
             'system.actions.additional': data.system.actions.additional,
             'system.description': data.system.description,
