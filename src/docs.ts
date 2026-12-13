@@ -3,8 +3,8 @@
  * characters bonuses or penalties on Fear checks. Describes the module only, no rules texts (those come from the
  * core rules). Plain data without Foundry globals, compiled into the pack by build/packs.ts.
  */
-import { PACKS } from './constants';
-import { FEAR_DOCS_JOURNAL, FEAR_IDS } from './content';
+import { PACKS } from './constants.ts';
+import { FEAR_DOCS_JOURNAL, FEAR_IDS } from './content.ts';
 
 export const FEAR_DOCS_IDS = {
     journal: FEAR_DOCS_JOURNAL,

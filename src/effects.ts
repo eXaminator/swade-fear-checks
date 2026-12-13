@@ -1,6 +1,6 @@
-import { MODULE_ID } from './constants';
-import { FEAR_EFFECT_FLAG } from './content';
-import { isFearCheck } from './item';
+import { MODULE_ID } from './constants.ts';
+import { FEAR_EFFECT_FLAG } from './content.ts';
+import { isFearCheck } from './item.ts';
 
 /**
  * Active Effects for Fear checks: an effect with the module's Fear flag (checkbox "Fear checks only" in the effect's

@@ -1,5 +1,5 @@
-import { MODULE_ID, PACKS } from './constants';
-import { FEAR_SWID, fearCheckItem, SYSTEM_ACTION_ICON } from './content';
+import { MODULE_ID, PACKS } from './constants.ts';
+import { FEAR_SWID, fearCheckItem, SYSTEM_ACTION_ICON } from './content.ts';
 
 /** The Fear check item of the module ("Fear Check" action) and how it is added to actors. */
 

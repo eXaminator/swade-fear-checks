@@ -5,7 +5,7 @@
  * ship with the module.
  */
 
-import { PACKS } from './constants';
+import { PACKS } from './constants.ts';
 
 export const FEAR_SWID = 'fear-check';
 

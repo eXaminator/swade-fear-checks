@@ -1,5 +1,5 @@
-import { MODULE_ID } from './constants';
-import { activeSources, KNOWN_SOURCES } from './rules';
+import { MODULE_ID } from './constants.ts';
+import { activeSources, KNOWN_SOURCES } from './rules.ts';
 
 /**
  * Which Fear Table is rolled on. The world setting `fearTable` names one (a choice of all tables called "Fear…"

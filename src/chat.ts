@@ -1,4 +1,4 @@
-import { MODULE_ID } from './constants';
+import { MODULE_ID } from './constants.ts';
 
 /**
  * Buttons on the system's roll card of every Fear check (Better Rolls 2 shows the item's macro actions on its own
