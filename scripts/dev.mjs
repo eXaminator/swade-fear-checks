@@ -4,6 +4,7 @@
 // so a browser reaches it directly; DEV_PUBLIC_HOST is the host name printed in its URL. Without it, it listens on
 // 127.0.0.1 on $PASEO_PORT (or Vite's default port).
 import { spawn } from 'node:child_process';
+import { createServer as createHttpServer } from 'node:http';
 import { createServer } from 'node:net';
 import { resolve } from 'node:path';
 
@@ -42,7 +43,13 @@ const args = [];
 if (process.env.DEV_PORT_RANGE) {
     const port = await pickPort(parseRange(process.env.DEV_PORT_RANGE));
     args.push('--host', '0.0.0.0', '--port', String(port), '--strictPort');
-    console.log(`Dev server: http://${process.env.DEV_PUBLIC_HOST || 'localhost'}:${port}/`);
+    const url = `http://${process.env.DEV_PUBLIC_HOST || 'localhost'}:${port}`;
+    console.log(`Dev server: ${url}/`);
+    // Paseo opens and health-checks the service on $PASEO_PORT: redirect from there to the dev server.
+    if (process.env.PASEO_PORT) {
+        createHttpServer((req, res) => res.writeHead(302, { location: url + req.url }).end())
+            .listen(Number(process.env.PASEO_PORT), '127.0.0.1');
+    }
 } else if (process.env.PASEO_PORT) {
     args.push('--host', '127.0.0.1', '--port', process.env.PASEO_PORT, '--strictPort');
 }
