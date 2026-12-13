@@ -1,0 +1,107 @@
+# Every push to main:
+#   - release-please keeps the release PR up to date (version + CHANGELOG.md from the Conventional Commits).
+#     Merging it creates the release vX.Y.Z; this workflow attaches module.json + module.zip. Its manifest URL is the
+#     one of the latest release, so Foundry finds updates there.
+#   - the pre-release `nightly` (tag moved to the pushed commit, no changelog) gets module.json + module.zip of
+#     version <module.json version>.<commit count>, which Foundry sees as newer than the release.
+# The built files exist only as release assets.
+# Only main: a manual run on another branch does nothing (its jobs are skipped), so no nightly comes from a branch.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - id: release
+        uses: googleapis/release-please-action@v5
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  build:
+    needs: release-please
+    # The nightly does not depend on release-please succeeding; only on main (see the top).
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build
+        run: |
+          npm ci
+          npm run check
+          npm run build
+
+      - name: Package
+        env:
+          RELEASED: ${{ needs.release-please.outputs.created }}
+          TAG: ${{ needs.release-please.outputs.tag }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          version=$(jq -r .version public/module.json)
+
+          # package <channel> <version> <manifest URL> <download URL>  →  out/<channel>/module.json + module.zip
+          package() {
+            mkdir -p "out/$1"
+            jq --arg version "$2" --arg manifest "$3" --arg download "$4" \
+              '.version = $version | .manifest = $manifest | .download = $download' public/module.json > dist/module.json
+            (cd dist && zip -qr "../out/$1/module.zip" . -x '*.map')
+            cp dist/module.json "out/$1/module.json"
+          }
+
+          package nightly "$version.$(git rev-list --count HEAD)" \
+            "$REPO_URL/releases/download/nightly/module.json" "$REPO_URL/releases/download/nightly/module.zip"
+          if [ "$RELEASED" = true ]; then
+            package stable "$version" \
+              "$REPO_URL/releases/latest/download/module.json" "$REPO_URL/releases/download/$TAG/module.zip"
+          fi
+
+      - name: Attach to the release
+        if: needs.release-please.outputs.created == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release-please.outputs.tag }}
+        # zip first, so the manifest never names a zip that is not there yet
+        run: |
+          gh release upload "$TAG" out/stable/module.zip --clobber
+          gh release upload "$TAG" out/stable/module.json --clobber
+
+      - name: Update the nightly
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag -f nightly "$GITHUB_SHA"
+          git push -f origin refs/tags/nightly
+          version=$(jq -r .version out/nightly/module.json)
+          notes="Build of $GITHUB_SHA ($version). Not a release."
+          if gh release view nightly > /dev/null 2>&1; then
+            gh release edit nightly --title "Nightly $version" --notes "$notes" --prerelease --latest=false
+          else
+            gh release create nightly --verify-tag --title "Nightly $version" --notes "$notes" --prerelease --latest=false
+          fi
+          gh release upload nightly out/nightly/module.zip --clobber
+          gh release upload nightly out/nightly/module.json --clobber
