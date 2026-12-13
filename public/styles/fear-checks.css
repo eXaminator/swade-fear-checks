@@ -1,0 +1,29 @@
+/* Nausea / Terror buttons under the system's roll card of a Fear check (Foundry's button style). */
+.fear-checks-buttons {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+}
+
+.fear-checks-buttons button {
+    flex: 1;
+}
+
+/* The Fear request card in the chat (src/request.ts). */
+.fear-checks-request header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.fear-checks-request header img {
+    width: 36px;
+    height: 36px;
+    border: none;
+}
+
+.fear-checks-request h3 {
+    margin: 0;
+    border: none;
+}

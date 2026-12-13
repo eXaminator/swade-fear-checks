@@ -1,0 +1,39 @@
+{
+    "FEARCHECKS": {
+        "Title": "Fear Check",
+        "Nausea": "Fear: Nausea",
+        "Terror": "Fear: Terror",
+        "Penalty": "Fear penalty",
+        "PenaltyHint": "The Fear penalty of the creature or scene (−2 adds 2 to the Fear Table roll).",
+        "CriticalFailure": "Critical Failure",
+        "Immune": "Immune to Fear ({source}).",
+        "NoTable": "No Fear Table found: it comes with the SWADE or Pathfinder core rules module.",
+        "ApplyManually": "Apply the result by hand.",
+        "Disabled": "Fear checks are switched off in the settings of SWADE Fear Checks.",
+        "NoActor": "Choose a character you own.",
+        "TableMissing": "The configured Fear Table was not found; the automatic choice is used.",
+        "Request": "{source} calls for a Fear check. Select your tokens (or none for your character) and roll.",
+        "RequestAnonymous": "A Fear check is called for. Select your tokens (or none for your character) and roll.",
+        "EffectFlag": "Fear checks only",
+        "EffectFlagHint": "Its Spirit modifiers count for Fear checks only: checked on Fear checks, left out of other Spirit rolls.",
+        "Settings": {
+            "Enabled": {
+                "Name": "Fear checks",
+                "Hint": "The Fear Check action with its Nausea and Terror macros, Fear modifiers of Edges and Hindrances in the roll dialog and in Better Rolls 2, the Fear request on the Fear abilities of creatures, and Active Effects for Fear checks (checkbox \"Fear checks only\" in the effect's configuration). Switching it off removes the Fear Checks and request actions the module added to actors. How it all works: journal \"Fear Checks\" in the compendium \"SWADE Fear Checks › Fear: Journals\"."
+            },
+            "AutoAdd": {
+                "Name": "Add the Fear Check to new actors",
+                "Hint": "Actors of these kinds carry the Fear Check action. It is added and removed automatically at startup, when an actor is created or imported and when this setting changes. Only Fear Checks the module added are removed; one added by hand stays.",
+                "none": "None",
+                "characters": "Player characters",
+                "wildcards": "Player characters and Wild Card NPCs",
+                "all": "All characters and NPCs"
+            },
+            "Table": {
+                "Name": "Fear Table",
+                "Hint": "The table rolled on after a failed Fear check. Automatic: a world table named \"Fear Table\", else the one of the installed core rules (Pathfinder before SWADE).",
+                "Auto": "Automatic"
+            }
+        }
+    }
+}

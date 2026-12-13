@@ -1,0 +1,39 @@
+{
+    "FEARCHECKS": {
+        "Title": "Furchtprobe",
+        "Nausea": "Furcht: Übelkeit",
+        "Terror": "Furcht: Entsetzen",
+        "Penalty": "Furcht-Malus",
+        "PenaltyHint": "Der Furcht-Malus der Kreatur oder Szene (−2 addiert 2 zum Wurf auf die Furchttabelle).",
+        "CriticalFailure": "Kritischer Fehlschlag",
+        "Immune": "Immun gegen Furcht ({source}).",
+        "NoTable": "Keine Furchttabelle gefunden: Sie kommt mit dem Grundregel-Modul von SWADE oder Pathfinder.",
+        "ApplyManually": "Ergebnis bitte von Hand anwenden.",
+        "Disabled": "Furchtproben sind in den Einstellungen von SWADE Fear Checks ausgeschaltet.",
+        "NoActor": "Wähle einen eigenen Charakter.",
+        "TableMissing": "Die eingestellte Furchttabelle wurde nicht gefunden; die automatische Wahl wird verwendet.",
+        "Request": "{source} verlangt einen Fear Check. Wähle deine Tokens aus (oder keinen für deinen Charakter) und würfle.",
+        "RequestAnonymous": "Ein Fear Check wird verlangt. Wähle deine Tokens aus (oder keinen für deinen Charakter) und würfle.",
+        "EffectFlag": "Nur Furchtproben",
+        "EffectFlagHint": "Seine Spirit-Modifikatoren zählen nur für Furchtproben: dort angehakt, bei anderen Spirit-Würfen weggelassen.",
+        "Settings": {
+            "Enabled": {
+                "Name": "Furchtproben",
+                "Hint": "Die Aktion „Fear Check“ mit den Makros für Nausea und Terror, Furcht-Modifikatoren von Edges und Hindrances im Würfeldialog und in Better Rolls 2, die Fear-Anfrage an den Fear-Fähigkeiten von Kreaturen sowie Active Effects für Furchtproben (Checkbox „Nur Furchtproben“ in der Konfiguration des Effekts). Ausschalten entfernt die vom Modul an Akteuren hinzugefügten Fear Checks und Anfrage-Aktionen. Wie alles funktioniert: Journal „Fear Checks“ im Kompendium „SWADE Fear Checks › Fear: Journals“."
+            },
+            "AutoAdd": {
+                "Name": "Fear Check zu neuen Akteuren hinzufügen",
+                "Hint": "Akteure dieser Art erhalten die Aktion „Fear Check“. Sie wird beim Start, beim Anlegen oder Import eines Akteurs und beim Ändern dieser Einstellung automatisch hinzugefügt bzw. entfernt. Entfernt werden nur vom Modul hinzugefügte Fear Checks; von Hand hinzugefügte bleiben.",
+                "none": "Keine",
+                "characters": "Spielercharaktere",
+                "wildcards": "Spielercharaktere und Wild-Card-NSC",
+                "all": "Alle Charaktere und NSC"
+            },
+            "Table": {
+                "Name": "Furchttabelle",
+                "Hint": "Die Tabelle, auf die nach einer misslungenen Furchtprobe gewürfelt wird. Automatisch: eine Welt-Tabelle namens „Fear Table“, sonst die der installierten Grundregeln (Pathfinder vor SWADE).",
+                "Auto": "Automatisch"
+            }
+        }
+    }
+}
