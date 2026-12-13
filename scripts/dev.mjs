@@ -1,57 +1,17 @@
 // Starts the Vite dev server.
 //
-// With DEV_PORT_RANGE (e.g. `20100-20199`) set, it listens on all interfaces on a random free port from that range,
-// so a browser reaches it directly; DEV_PUBLIC_HOST is the host name printed in its URL. Without it, it listens on
-// 127.0.0.1 on $PASEO_PORT (or Vite's default port).
+// Under Paseo it listens on the service port Paseo assigned ($PASEO_PORT) and on the host Paseo names ($HOST:
+// 0.0.0.0 when the daemon listens on all interfaces). A port range in Paseo's config
+// (`worktrees.servicePorts.range`) makes those ports ones a browser reaches directly; DEV_PUBLIC_HOST is the host name
+// printed in the URL. Outside Paseo it uses Vite's defaults.
 import { spawn } from 'node:child_process';
-import { createServer as createHttpServer } from 'node:http';
-import { createServer } from 'node:net';
 import { resolve } from 'node:path';
 
-const MAX_TRIES = 20;
-
-function parseRange(value) {
-    const match = /^\s*(\d+)\s*-\s*(\d+)\s*$/.exec(value);
-    const [low, high] = match ? [Number(match[1]), Number(match[2])] : [];
-    if (!match || low < 1 || high > 65535 || low > high) {
-        throw new Error(`DEV_PORT_RANGE must look like 20100-20199, got "${value}"`);
-    }
-    return [low, high];
-}
-
-function isFree(port) {
-    return new Promise((resolve) => {
-        const server = createServer();
-        server.once('error', () => resolve(false));
-        server.listen({ port, host: '0.0.0.0', exclusive: true }, () => server.close(() => resolve(true)));
-    });
-}
-
-async function pickPort([low, high]) {
-    const tried = new Set();
-    const size = high - low + 1;
-    while (tried.size < Math.min(MAX_TRIES, size)) {
-        const port = low + Math.floor(Math.random() * size);
-        if (tried.has(port)) continue;
-        tried.add(port);
-        if (await isFree(port)) return port;
-    }
-    throw new Error(`No free port in DEV_PORT_RANGE ${low}-${high} after ${tried.size} tries`);
-}
-
 const args = [];
-if (process.env.DEV_PORT_RANGE) {
-    const port = await pickPort(parseRange(process.env.DEV_PORT_RANGE));
-    args.push('--host', '0.0.0.0', '--port', String(port), '--strictPort');
-    const url = `http://${process.env.DEV_PUBLIC_HOST || 'localhost'}:${port}`;
-    console.log(`Dev server: ${url}/`);
-    // Paseo opens and health-checks the service on $PASEO_PORT: redirect from there to the dev server.
-    if (process.env.PASEO_PORT) {
-        createHttpServer((req, res) => res.writeHead(302, { location: url + req.url }).end())
-            .listen(Number(process.env.PASEO_PORT), '127.0.0.1');
-    }
-} else if (process.env.PASEO_PORT) {
-    args.push('--host', '127.0.0.1', '--port', process.env.PASEO_PORT, '--strictPort');
+if (process.env.PASEO_PORT) {
+    const host = process.env.HOST || '127.0.0.1';
+    args.push('--host', host, '--port', process.env.PASEO_PORT, '--strictPort');
+    console.log(`Dev server: http://${process.env.DEV_PUBLIC_HOST || 'localhost'}:${process.env.PASEO_PORT}/`);
 }
 
 // Vite itself, not through npx: npx does not pass the stop signal on, which left the server running.
