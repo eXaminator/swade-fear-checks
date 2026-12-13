@@ -1,0 +1,21 @@
+{
+    "private": true,
+    "name": "swade-fear-checks",
+    "version": "0.0.0",
+    "description": "Fear checks for Savage Worlds Adventure Edition in Foundry VTT",
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "deploy": "vite build && node --env-file-if-exists=.env.local scripts/deploy.mjs",
+        "watch": "node --env-file-if-exists=.env.local scripts/watch.mjs",
+        "check": "tsc --noEmit"
+    },
+    "author": "eXaminator",
+    "license": "MIT",
+    "devDependencies": {
+        "@foundryvtt/foundryvtt-cli": "^3.0.5",
+        "@types/node": "^22.19.15",
+        "typescript": "^5.8.3",
+        "vite": "^8.0.1"
+    }
+}

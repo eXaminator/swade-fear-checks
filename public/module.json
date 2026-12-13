@@ -1,0 +1,106 @@
+{
+    "id": "swade-fear-checks",
+    "title": "SWADE Fear Checks",
+    "description": "Fear checks for Savage Worlds Adventure Edition: a Fear Check action, calls for Fear checks from creatures, failed checks resolved with the Fear Table, Fear Edges and Hindrances, and Active Effects for Fear checks only. Works with the system's rolls and with Better Rolls 2.",
+    "version": "0.0.0",
+    "authors": [
+        {
+            "name": "eXaminator"
+        }
+    ],
+    "url": "https://github.com/eXaminator/swade-fear-checks",
+    "bugs": "https://github.com/eXaminator/swade-fear-checks/issues",
+    "license": "LICENSE",
+    "readme": "README.md",
+    "manifest": "https://github.com/eXaminator/swade-fear-checks/releases/latest/download/module.json",
+    "compatibility": {
+        "minimum": "14",
+        "verified": "14"
+    },
+    "relationships": {
+        "systems": [
+            {
+                "id": "swade",
+                "type": "system",
+                "compatibility": {
+                    "minimum": "6.0.0"
+                }
+            }
+        ],
+        "recommends": [
+            {
+                "id": "swade-core-rules",
+                "type": "module",
+                "reason": "The Fear Table, the Phobia Hindrance and the Fear rules come from a core rules module (SWADE or Pathfinder for Savage Worlds)."
+            },
+            {
+                "id": "betterrolls-swade2",
+                "type": "module",
+                "reason": "Fear checks, their modifiers and the failure actions work on Better Rolls 2's cards as well."
+            }
+        ]
+    },
+    "esmodules": [
+        "index.js"
+    ],
+    "styles": [
+        "styles/fear-checks.css"
+    ],
+    "languages": [
+        {
+            "lang": "en",
+            "name": "English",
+            "path": "lang/en.json"
+        },
+        {
+            "lang": "de",
+            "name": "Deutsch",
+            "path": "lang/de.json"
+        }
+    ],
+    "packs": [
+        {
+            "name": "items",
+            "label": "Fear: Items",
+            "path": "packs/items",
+            "type": "Item",
+            "system": "swade",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "macros",
+            "label": "Fear: Macros",
+            "path": "packs/macros",
+            "type": "Macro",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "journals",
+            "label": "Fear: Journals",
+            "path": "packs/journals",
+            "type": "JournalEntry",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        }
+    ],
+    "packFolders": [
+        {
+            "name": "SWADE Fear Checks",
+            "sorting": "a",
+            "color": "#6b2d5c",
+            "packs": [
+                "items",
+                "macros",
+                "journals"
+            ]
+        }
+    ]
+}
