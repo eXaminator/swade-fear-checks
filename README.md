@@ -18,8 +18,11 @@ them from a creature and resolve a failed check, with the system's rolls or with
 The journal *Fear Checks* in the compendium *Fear: Journals* explains it all. *Configure Settings → SWADE Fear Checks*
 switches it off (which also removes what the module added to actors) and chooses the Fear Table.
 
-The Fear Table, the Phobia Hindrance and the Fear rules come from a core rules module: *Savage Worlds Adventure
-Edition Core Rules* or *Pathfinder for Savage Worlds Core Rules*. A world table named "Fear Table" takes precedence.
+No other module is needed. The Fear Table of an active core rules module (*Pathfinder for Savage Worlds* before
+*Savage Worlds Adventure Edition*) is used automatically; any other table is chosen in the settings. Without a table
+the module rolls d20 itself, applies the result and names it in chat. A custom table's results are applied only if
+the setting says so, and only by row: exactly 10 rows in the order of the core rules (Adrenaline Surge, Distracted,
+Vulnerable, Shaken, The Mark of Fear, Frightened, Panicked, Minor Phobia, Major Phobia, Heart Attack).
 
 ## Installation
 

@@ -47,8 +47,11 @@ See ${page(FEAR_DOCS_IDS.modifiers, 'Bonuses and Penalties')}.</li>
 <tr><th>Fear checks</th><td>Switches the whole feature on or off.</td></tr>
 <tr><th>Add the Fear Check to new actors</th><td>Which actors carry the Fear Check action: none, player characters,
 player characters and Wild Card NPCs, or everyone. It is added and removed automatically; a Fear Check added by hand stays.</td></tr>
-<tr><th>Fear Table</th><td>The table rolled on after a failed check. <em>Automatic</em> takes a world table named
-"Fear Table", else the one of the installed core rules module.</td></tr>
+<tr><th>Fear Table</th><td>The table rolled on after a failed check. <em>Automatic</em> takes the one of the active
+core rules module (Pathfinder for Savage Worlds before SWADE); any other table must be chosen here. Without a table the
+module rolls d20 itself, applies the result and names it in chat.</td></tr>
+<tr><th>Apply the results of a custom Fear Table</th><td>For a chosen table that is not a core rules one: apply its
+results (recognised by row, see ${page(FEAR_DOCS_IDS.failure, 'After a Failure')}) or only show them.</td></tr>
 </tbody></table>`,
         },
         {
@@ -76,7 +79,20 @@ same is done by the macros ${nausea} and ${terror}, for example from the hotbar.
 <p>The module remembers the penalty and a Critical Failure of the character's last Fear check; without one it asks
 for them. It then applies the consequences: statuses, Fatigue and, where the rules call for it, a roll on the Fear
 Table, whose result is applied too. Results it cannot apply are named in chat so the GM can apply them by hand.
-Characters immune to Fear are not affected.</p>`,
+Characters immune to Fear are not affected.</p>
+<h2>The Fear Table</h2>
+<ul>
+<li><em>No table</em> (none chosen and no core rules module active): the module rolls d20 itself on the rows of the
+core rules, applies the result and lists in chat what it applied.</li>
+<li><em>The table of a core rules module</em>: the table's card shows the result, which is applied.</li>
+<li><em>A custom table</em> (chosen in the settings): the table's card shows the result. It is applied only if the
+setting <em>Apply the results of a custom Fear Table</em> is on.</li>
+</ul>
+<p>Results are recognised by their row, not by their text. To be applied, a custom table needs exactly 10 rows with
+consecutive ranges in the order of the core rules: Adrenaline Surge, Distracted, Vulnerable, Shaken, The Mark of
+Fear, Frightened, Panicked, Minor Phobia, Major Phobia, Heart Attack. Rolls below the first or above the last range
+count as the first or last row. Adrenaline Surge takes its name from the text before the first colon. Phobias use
+the Phobia Hindrance (SWID <code>phobia</code>) of the table's module, the world or the core rules.</p>`,
         },
         {
             id: FEAR_DOCS_IDS.modifiers,
