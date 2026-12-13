@@ -10,7 +10,9 @@ export default defineConfig(({ mode }) => {
     const foundryUrl = (env.FOUNDRY_URL ?? 'http://localhost:30000').replace(/\/$/, '');
     const base = `/modules/${MODULE_ID}/`;
     // Extra host names the dev server answers to (comma-separated, `.example.com` = with subdomains).
-    const allowedHosts = env.DEV_ALLOWED_HOSTS?.split(',').map((host) => host.trim()).filter(Boolean);
+    const allowedHosts = [...(env.DEV_ALLOWED_HOSTS?.split(',') ?? []), env.DEV_PUBLIC_HOST ?? '']
+        .map((host) => host.trim())
+        .filter(Boolean);
 
     return {
         root: srcDir,

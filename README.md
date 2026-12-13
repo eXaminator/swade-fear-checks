@@ -52,7 +52,9 @@ dev server URL** (set `DEV_ALLOWED_HOSTS` if you open it under another host name
 packs).
 
 The Paseo config (`paseo.json`) exposes the same as workspace scripts: `dev` (service, deploys first and then starts
-the proxy on the Paseo service URL), `deploy`, `watch` and `check`.
+the proxy), `deploy`, `watch` and `check`. With `DEV_PORT_RANGE` set (e.g. `20100-20199`), the dev server
+listens on all interfaces on a random free port from that range and prints its URL (host name from `DEV_PUBLIC_HOST`);
+without it, it listens on 127.0.0.1 on the Paseo service port.
 
 ## Releases
 
