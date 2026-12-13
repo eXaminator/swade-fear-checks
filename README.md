@@ -46,6 +46,14 @@ npm run build   # into dist/
 there on every change (copy `.env.example` to `.env.local`). Foundry keeps the compendiums of a running world open:
 deploy changed packs with the world stopped.
 
+`npm run dev` starts a Vite dev server that proxies the Foundry server at `$FOUNDRY_URL`. Open Foundry **through the
+dev server URL**: this module is served by Vite (changes reload the page), everything else comes from Foundry. Run
+`npm run deploy` once first so Foundry knows the module and its packs (and again after changing `module.json` or the
+packs).
+
+The Paseo config (`paseo.json`) exposes the same as workspace scripts: `dev` (service, deploys first and then starts
+the proxy on the Paseo service URL), `deploy`, `watch` and `check`.
+
 ## Releases
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/). On every push to `main`, release-please
