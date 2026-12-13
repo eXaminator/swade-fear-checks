@@ -1,9 +1,9 @@
-import { MODULE_ID } from './constants';
-import { runAdditionalAction } from './rolls';
-import { fearRulesPage } from './rules';
-import { FEAR_REQUEST_KEY, fearRequestAction, LEVELS, levelKey } from './content';
-import { ensureFearCheck } from './item';
-import { FEAR_MODIFIERS, fearModifierItem } from './modifiers';
+import { MODULE_ID } from './constants.ts';
+import { runAdditionalAction } from './rolls.ts';
+import { fearRulesPage } from './rules.ts';
+import { FEAR_REQUEST_KEY, fearRequestAction, LEVELS, levelKey } from './content.ts';
+import { ensureFearCheck } from './item.ts';
+import { FEAR_MODIFIERS, fearModifierItem } from './modifiers.ts';
 
 /**
  * The Fear request: a creature's Fear ability carries one macro action (added by the module) that posts a chat card

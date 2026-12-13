@@ -1,9 +1,9 @@
-import { MODULE_ID } from './constants';
-import { rollAndWait, waitForDice } from './dice';
-import { rollRunningDie } from './rolls';
-import { statusById, toggleStatus } from './statuses';
-import { FEAR_MODIFIERS, fearModifierItem } from './modifiers';
-import { fearTable, phobiaFor } from './table';
+import { MODULE_ID } from './constants.ts';
+import { rollAndWait, waitForDice } from './dice.ts';
+import { rollRunningDie } from './rolls.ts';
+import { statusById, toggleStatus } from './statuses.ts';
+import { FEAR_MODIFIERS, fearModifierItem } from './modifiers.ts';
+import { fearTable, phobiaFor } from './table.ts';
 
 /**
  * Resolving a failed Fear check (the macros "Fear: Nausea" and "Fear: Terror"). The consequences follow the Fear

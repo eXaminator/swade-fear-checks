@@ -1,5 +1,5 @@
-import { MODULE_ID } from './constants';
-import { fearApi, registerFear, registerFearSettings } from './fear';
+import { MODULE_ID } from './constants.ts';
+import { fearApi, registerFear, registerFearSettings } from './fear.ts';
 
 Hooks.once('init', () => {
     registerFearSettings();

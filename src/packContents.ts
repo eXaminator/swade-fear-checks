@@ -1,6 +1,6 @@
-import { PACKS } from './constants';
-import { fearCheckItem, fearMacros } from './content';
-import { fearJournal } from './docs';
+import { PACKS } from './constants.ts';
+import { fearCheckItem, fearMacros } from './content.ts';
+import { fearJournal } from './docs.ts';
 
 /** The documents of the compendium packs, by pack (plain data, compiled by build/packs.ts). */
 export function packContents(moduleId: string): Record<string, any[]> {

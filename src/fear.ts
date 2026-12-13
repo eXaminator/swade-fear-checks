@@ -1,12 +1,12 @@
-import { MODULE_ID } from './constants';
-import { FEAR_DOCS_JOURNAL, isLevelAction } from './content';
-import { fearCheckData, hasFearCheck, isFearCheck, MANAGED } from './item';
-import { applyFearEffects, loadBr2Actions, onBr2ActionsPopulated, renderFearEffectConfig } from './effects';
-import { FEAR_MODIFIERS, fearModifierItem } from './modifiers';
-import { fearAbilityUpdates, isFearAbility, postFearRequest, renderFearRequest } from './request';
-import { registerFearTableSetting, updateFearTableChoices } from './table';
-import { renderFearButtons } from './chat';
-import { FEAR_FLAG, type FearCheckRecord, resolveFear } from './resolve';
+import { MODULE_ID } from './constants.ts';
+import { FEAR_DOCS_JOURNAL, isLevelAction } from './content.ts';
+import { fearCheckData, hasFearCheck, isFearCheck, MANAGED } from './item.ts';
+import { applyFearEffects, loadBr2Actions, onBr2ActionsPopulated, renderFearEffectConfig } from './effects.ts';
+import { FEAR_MODIFIERS, fearModifierItem } from './modifiers.ts';
+import { fearAbilityUpdates, isFearAbility, postFearRequest, renderFearRequest } from './request.ts';
+import { registerFearTableSetting, updateFearTableChoices } from './table.ts';
+import { renderFearButtons } from './chat.ts';
+import { FEAR_FLAG, type FearCheckRecord, resolveFear } from './resolve.ts';
 
 /**
  * Fear checks (can be switched off in the settings, which also removes what the module added to actors):
