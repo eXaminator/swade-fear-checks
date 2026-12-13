@@ -47,7 +47,7 @@ there on every change (copy `.env.example` to `.env.local`). Foundry keeps the c
 deploy changed packs with the world stopped.
 
 `npm run dev` starts a Vite dev server that proxies the Foundry server at `$FOUNDRY_URL`. Open Foundry **through the
-dev server URL**: this module is served by Vite (changes reload the page), everything else comes from Foundry. Run
+dev server URL** (set `DEV_ALLOWED_HOSTS` if you open it under another host name than localhost): this module is served by Vite (changes reload the page), everything else comes from Foundry. Run
 `npm run deploy` once first so Foundry knows the module and its packs (and again after changing `module.json` or the
 packs).
 
