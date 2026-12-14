@@ -1,7 +1,7 @@
 {
     "private": true,
     "name": "swade-fear-checks",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Fear checks for Savage Worlds Adventure Edition in Foundry VTT",
     "type": "module",
     "scripts": {

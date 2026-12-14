@@ -2,7 +2,7 @@
     "id": "swade-fear-checks",
     "title": "SWADE Fear Checks",
     "description": "Fear checks for Savage Worlds Adventure Edition: a Fear Check action, calls for Fear checks from creatures, failed checks resolved with the Fear Table, Fear Edges and Hindrances, and Active Effects for Fear checks only. Works with the system's rolls and with Better Rolls 2.",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "authors": [
         {
             "name": "eXaminator"
