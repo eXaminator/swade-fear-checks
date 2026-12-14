@@ -1,6 +1,6 @@
 import { MODULE_ID } from './constants.ts';
-import { FEAR_DOCS_JOURNAL, isLevelAction } from './content.ts';
-import { fearCheckData, hasFearCheck, isFearCheck, MANAGED } from './item.ts';
+import { FEAR_DOCS_JOURNAL, isLevelAction, SYSTEM_ACTION_ICON } from './content.ts';
+import { actionIcon, fearCheckData, hasFearCheck, isFearCheck, MANAGED } from './item.ts';
 import { applyFearEffects, loadBr2Actions, onBr2ActionsPopulated, renderFearEffectConfig } from './effects.ts';
 import { FEAR_MODIFIERS, fearModifierItem } from './modifiers.ts';
 import { fearAbilityUpdates, isFearAbility, postFearRequest, renderFearRequest } from './request.ts';
@@ -192,6 +192,11 @@ function onPreCreateActor(actor: any, data: any, _options: any, userId: string) 
 
 /** A Fear ability added to an actor (dropped from a compendium) gets the request action. */
 function onPreCreateItem(item: any, _data: any, _options: any, userId: string) {
+    // A Fear Check dragged from the compendium has the system's icon; it gets the one of the core rules module too.
+    if (userId === game.user.id && isFearCheck(item) && item.img === SYSTEM_ACTION_ICON) {
+        const img = actionIcon();
+        if (img !== item.img) item.updateSource({ img });
+    }
     if (userId !== game.user.id || !fearEnabled() || item.parent?.documentName !== 'Actor' || !isFearAbility(item)) return;
     const [update] = fearAbilityUpdates([item, ...item.parent.items], true).filter((u) => u._id === item._id || u._id === item.id);
     if (!update) return;
