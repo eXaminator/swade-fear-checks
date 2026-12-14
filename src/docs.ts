@@ -62,7 +62,7 @@ rounds until death of a Heart Attack): <em>Automatic</em> rolls them one after a
             name: 'Rolling a Fear Check',
             content: `
 <h2>From the character sheet</h2>
-<p>The ${fearCheck} action is a favourite of the character. Use it and choose the Fear penalty of the source (none,
+<p>Use the ${fearCheck} action on the character's sheet and choose the Fear penalty of the source (none,
 −1 … −6). The roll goes through the system's roll dialog or through Better Rolls 2; bonuses and penalties for Fear
 checks are already checked there.</p>
 <h2>When a creature calls for it</h2>
