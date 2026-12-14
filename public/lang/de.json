@@ -24,6 +24,7 @@
         "Disabled": "Furchtproben sind in den Einstellungen von SWADE Fear Checks ausgeschaltet.",
         "NoActor": "Wähle einen eigenen Charakter.",
         "TableMissing": "Die eingestellte Furchttabelle wurde nicht gefunden; die automatische Wahl wird verwendet.",
+        "TableEmpty": "Die Furchttabelle „{table}“ hat keine Ergebnisse.",
         "Request": "{source} verlangt einen Fear Check. Wähle deine Tokens aus (oder keinen für deinen Charakter) und würfle.",
         "RequestAnonymous": "Ein Fear Check wird verlangt. Wähle deine Tokens aus (oder keinen für deinen Charakter) und würfle.",
         "EffectFlag": "Nur Furchtproben",
@@ -43,12 +44,43 @@
             },
             "Table": {
                 "Name": "Furchttabelle",
-                "Hint": "Die Tabelle, auf die nach einer misslungenen Furchtprobe gewürfelt wird. Automatisch: die Tabelle des aktiven Grundregel-Moduls (Pathfinder for Savage Worlds vor SWADE); jede andere Tabelle muss hier gewählt werden. Ohne Tabelle würfelt das Modul selbst einen W20, wendet das Ergebnis an und nennt es im Chat.",
-                "Auto": "Automatisch"
+                "Hint": "Die Tabelle, auf die nach einer misslungenen Furchtprobe gewürfelt wird. Automatisch: die Furchttabelle eines unterstützten Grundregel-Moduls. Ohne Tabelle würfelt das Modul selbst einen W20, wendet das Ergebnis an und nennt es im Chat.",
+                "Auto": "Automatisch",
+                "Groups": {
+                    "Detected": "Erkannte Furchttabellen",
+                    "BestGuess": "Vermutlich",
+                    "Other": "Weitere Tabellen"
+                }
             },
             "CustomTableEffects": {
                 "Name": "Ergebnisse einer eigenen Furchttabelle anwenden",
                 "Hint": "Nur für eine oben gewählte Tabelle, die nicht die eines Grundregel-Moduls ist. Die Ergebnisse werden allein an ihrer Zeile erkannt, nicht am Text: Die Tabelle muss genau 10 Zeilen in der Reihenfolge der Grundregeln haben (Adrenalinschub, Abgelenkt, Verwundbar, Angeschlagen, Mal der Furcht, Verängstigt, Panik, leichte Phobie, schwere Phobie, Herzanfall). Das ist nicht einstellbar. Ausgeschaltet wird nur das Tabellenergebnis gezeigt und von Hand angewendet."
+            },
+            "FollowUp": {
+                "Name": "Folgewürfe",
+                "Hint": "Würfe, die ein Furcht-Ergebnis verlangt: die Fluchtstrecke bei Panik, der Konstitutionswurf und die Runden bis zum Tod bei einem Herzanfall. Automatisch: nacheinander auf derselben Karte gewürfelt. Manuell: jeder bekommt eine eigene Karte mit einem Knopf für die Besitzer des Charakters.",
+                "auto": "Automatisch",
+                "manual": "Manuell (Knopf)"
+            }
+        },
+        "Applied": "Angewendete Effekte für {name}:",
+        "Step": {
+            "flee": {
+                "Label": "Panik: Fluchtstrecke (Pace + Laufwürfel)",
+                "Button": "Fluchtstrecke würfeln",
+                "Outcome": "{name} flieht {distance}″ von der Gefahr weg."
+            },
+            "heartVigor": {
+                "Label": "Herzanfall: Konstitutionswurf (−2)",
+                "Button": "Konstitution würfeln (−2)",
+                "Success": "Erfolg: Betäubt.",
+                "Failure": "Fehlschlag: Kampfunfähig, Runden bis zum Tod folgen."
+            },
+            "heartRounds": {
+                "Label": "Herzanfall: Runden bis zum Tod",
+                "Button": "Runden bis zum Tod würfeln",
+                "Die": "Runden",
+                "Outcome": "{rounds} Runden bis zum Tod"
             }
         }
     }
