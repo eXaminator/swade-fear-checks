@@ -20,14 +20,12 @@ export function actionIcon(): string {
     return SYSTEM_ACTION_ICON;
 }
 
-/** The Fear check as it is added to an actor: the trait in the world's language, a favourite, marked as ours. */
+/** The Fear check as it is added to an actor: the trait in the world's language, marked as ours. */
 export function fearCheckData(): any {
     const { _key, ...item } = fearCheckItem(MODULE_ID, actionIcon()) as any;
     // The roll's trait is matched by its translated name.
     const spirit = loc(CONFIG.SWADE?.attributes?.spirit?.long ?? 'SWADE.AttrSpr');
     for (const action of Object.values(item.system.actions.additional) as any[]) if (action.override) action.override = spirit;
-    // Shown among the favourites of the character sheet.
-    item.system.favorite = true;
     item.flags = { [MODULE_ID]: { [MANAGED]: true } };
     item._stats = { compendiumSource: `Compendium.${MODULE_ID}.${PACKS.items}.Item.${item._id}` };
     return item;

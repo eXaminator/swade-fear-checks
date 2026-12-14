@@ -4,7 +4,7 @@ Fear checks for [Savage Worlds Adventure Edition](https://gitlab.com/peginc/swad
 them from a creature and resolve a failed check, with the system's rolls or with Better Rolls 2.
 
 - **Fear Check action.** One Spirit roll per Fear penalty of the source (none, −1 … −6). It is added to actors
-  automatically (setting: none, player characters, plus Wild Card NPCs, or everyone) and marked as a favourite.
+  automatically (setting: none, player characters, plus Wild Card NPCs, or everyone).
 - **Calls for Fear checks.** Creatures' Fear abilities get the action *Call for Fear Check* with the creature's penalty.
   It posts a card to chat; its button rolls the Fear check of the selected tokens (or the player's character).
 - **After a failure.** *Fear: Nausea* and *Fear: Terror* (buttons on the roll card, actions of the Fear Check, macros)
