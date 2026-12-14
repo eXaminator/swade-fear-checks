@@ -54,11 +54,6 @@ dev server URL** (set `DEV_ALLOWED_HOSTS` if you open it under another host name
 `npm run deploy` once first so Foundry knows the module and its packs (and again after changing `module.json` or the
 packs).
 
-The Paseo config (`paseo.json`) exposes the same as workspace scripts: `dev` (service, deploys first and then starts
-the proxy), `deploy`, `watch` and `check`. Paseo starts Vite directly on the service port it assigns (`$PASEO_PORT`,
-on `$HOST`); set `DEV_PUBLIC_HOST` to the host name a browser reaches Paseo's service ports under so the dev server
-answers to it.
-
 ## Releases
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/). On every push to `main`, release-please
