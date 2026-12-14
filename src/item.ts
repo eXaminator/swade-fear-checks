@@ -15,7 +15,7 @@ export function isFearCheck(item: any): boolean {
 export const hasFearCheck = (items: any[]) => items.some(isFearCheck);
 
 /** The icon of actions: Pathfinder for Savage Worlds has its own, otherwise the system's. */
-function actionIcon(): string {
+export function actionIcon(): string {
     if (game.modules.get('swpf-core-rules')?.active) return 'modules/swpf-core-rules/assets/icons/Pathfinder_Icons_Action.webp';
     return SYSTEM_ACTION_ICON;
 }
