@@ -52,6 +52,9 @@ core rules module (Pathfinder for Savage Worlds before SWADE); any other table m
 module rolls d20 itself, applies the result and names it in chat.</td></tr>
 <tr><th>Apply the results of a custom Fear Table</th><td>For a chosen table that is not a core rules one: apply its
 results (recognised by row, see ${page(FEAR_DOCS_IDS.failure, 'After a Failure')}) or only show them.</td></tr>
+<tr><th>Follow-up rolls</th><td>Rolls a result calls for (the distance fled when Panicked, the Vigor roll and the
+rounds until death of a Heart Attack): <em>Automatic</em> rolls them one after another on the same card;
+<em>Manual</em> gives each a card of its own with a button.</td></tr>
 </tbody></table>`,
         },
         {

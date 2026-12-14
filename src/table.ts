@@ -2,8 +2,8 @@ import { MODULE_ID } from './constants.ts';
 import { activeSources, KNOWN_SOURCES } from './rules.ts';
 
 /**
- * Which Fear Table is rolled on. The world setting `fearTable` names one (a choice of all tables called "Fear…"
- * in the world and in the compendiums of active modules, filled in at ready); empty means automatic: the table of an
+ * Which Fear Table is rolled on. The world setting `fearTable` names one (a choice of every table of the world and
+ * of all compendiums, grouped, filled in at ready); empty means automatic: the table of an
  * active core rules module (Pathfinder for Savage Worlds, then SWADE; a Pathfinder world usually has both). Any other
  * table must be chosen in the setting. Without a table the module rolls itself (src/resolve.ts, FEAR_ROWS).
  * With the table comes the Phobia Hindrance for its results (from the same module, by SWID).
@@ -32,17 +32,47 @@ export function registerFearTableSetting() {
 
 const FEAR_ANY = /fear/i;
 
-/** All tables named like "Fear…" in the world and in the compendiums of active modules, for the setting. */
+/** Where a compendium comes from, for the setting: "<module, system or world title> › <compendium label>". */
+function packSource(pack: any): string {
+    const { packageType, packageName, label } = pack.metadata ?? {};
+    const owner =
+        packageType === 'module' ? game.modules.get(packageName)?.title
+        : packageType === 'system' ? game.system?.title
+        : packageType === 'world' ? game.world?.title
+        : undefined;
+    const name = game.i18n.localize(label ?? pack.collection);
+    return owner ? `${owner} › ${name}` : name;
+}
+
+/**
+ * Every table of the world and of all compendiums, for the setting, in three groups: the Fear Tables of the core rules
+ * (known by their UUID), tables with "Fear" in their name, all others; sorted by name within each.
+ */
 export async function updateFearTableChoices() {
     const setting = game.settings.settings.get(`${MODULE_ID}.fearTable`);
     if (!setting) return;
-    const choices: Record<string, string> = { '': game.i18n.localize('FEARCHECKS.Settings.Table.Auto') };
-    for (const table of game.tables ?? []) if (FEAR_ANY.test(table.name)) choices[table.uuid] = table.name;
+    const loc = (key: string) => game.i18n.localize(key);
+    const groups = {
+        detected: loc('FEARCHECKS.Settings.Table.Groups.Detected'),
+        guess: loc('FEARCHECKS.Settings.Table.Groups.BestGuess'),
+        other: loc('FEARCHECKS.Settings.Table.Groups.Other'),
+    };
+    const known = new Set(KNOWN_SOURCES.map((s) => s.table));
+    const tables: { uuid: string; name: string; label: string }[] = [];
+    for (const table of game.tables ?? []) tables.push({ uuid: table.uuid, name: table.name, label: table.name });
     for (const pack of game.packs ?? []) {
         if (pack.documentName !== 'RollTable') continue;
         const index = await pack.getIndex();
-        for (const entry of index) if (FEAR_ANY.test(entry.name)) choices[entry.uuid] = `${entry.name} (${pack.title})`;
+        const source = packSource(pack);
+        for (const entry of index) tables.push({ uuid: entry.uuid, name: entry.name, label: `${entry.name} (${source})` });
     }
+    const groupOf = (t: { uuid: string; name: string }) => (known.has(t.uuid) ? 'detected' : FEAR_ANY.test(t.name) ? 'guess' : 'other');
+    const order = ['detected', 'guess', 'other'] as const;
+    tables.sort((x, y) => order.indexOf(groupOf(x)) - order.indexOf(groupOf(y)) || x.label.localeCompare(y.label, game.i18n.lang));
+
+    // Options with a group become an <optgroup> of the settings form (in the order the groups first appear).
+    const choices: Record<string, string | { label: string; group?: string }> = { '': loc('FEARCHECKS.Settings.Table.Auto') };
+    for (const t of tables) choices[t.uuid] = { label: t.label, group: groups[groupOf(t)] };
     const current = game.settings.get(MODULE_ID, 'fearTable');
     if (current && !choices[current]) choices[current] = current;
     setting.choices = choices;

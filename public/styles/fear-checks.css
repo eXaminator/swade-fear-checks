@@ -27,3 +27,78 @@
     margin: 0;
     border: none;
 }
+
+/* The summary card of a failed Fear check (src/resolve.ts): the Fear Table roll, its result, what was applied and a
+   hint for what is left to the GM. The title is the message's flavor. */
+.fear-checks-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fear-checks-summary .fear-checks-section,
+.fear-checks-summary .fear-checks-applied {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fear-checks-summary .fear-checks-section-name {
+    font-size: var(--font-size-12, 12px);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.75;
+}
+
+.fear-checks-summary .dice-roll {
+    margin: 0;
+}
+
+.fear-checks-summary .fear-checks-result {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.fear-checks-summary .fear-checks-result > img {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: none;
+    object-fit: contain;
+}
+
+.fear-checks-summary .fear-checks-result-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.fear-checks-summary .fear-checks-result h4 {
+    margin: 0;
+    border: none;
+    font-size: var(--font-size-14, 14px);
+}
+
+.fear-checks-summary .fear-checks-result-text > :first-child {
+    margin-top: 0;
+}
+
+.fear-checks-summary .fear-checks-result-text > :last-child {
+    margin-bottom: 0;
+}
+
+.fear-checks-summary .fear-checks-applied ul {
+    margin: 0;
+    padding-left: 1.2em;
+}
+
+.fear-checks-summary .fear-checks-outcome {
+    margin: 0;
+}
+
+.fear-checks-summary .fear-checks-hint {
+    margin: 0;
+    font-style: italic;
+    opacity: 0.8;
+}
