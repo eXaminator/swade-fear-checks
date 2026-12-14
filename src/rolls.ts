@@ -51,19 +51,20 @@ async function traitActionViaBr2(origin: RollOrigin, item: any, key: string, act
 }
 
 /**
- * Rolls the running die for the actor's active movement mode at once, without a dialog (Panicked: the character
- * flees immediately). Falls back to the system's roll (with its dialog) if the pace data is not as expected.
+ * The running die roll for the actor's active movement mode (Pace plus running die, evaluated, no chat message), for
+ * Panicked: the character flees immediately, without a dialog. Null if the pace data is not as expected.
  */
-export async function rollRunningDie(actor: any) {
+export async function runningDieRoll(actor: any): Promise<any | null> {
     const system = actor.system;
     const paceKey: string = system.pace?.base ?? 'ground';
     const running = system.pace?.running;
-    if (!running?.die || !system.pace?.[paceKey]) return actor.rollRunningDie();
+    if (!running?.die || !system.pace?.[paceKey]) return null;
 
     const loc = (key: string) => game.i18n.localize(key);
     let pace = system.pace[paceKey];
     const mods: { label: string; value: number }[] = [];
-    if (running.mod) mods.push({ label: loc('SWADE.Modifier'), value: running.mod });
+    // The system labels it "Modifier" on its own roll; its name in the system is "Running Modifier".
+    if (running.mod) mods.push({ label: loc('SWADE.RunningMod'), value: running.mod });
     if (system.encumbered) {
         pace += 2; // the system adds the encumbrance penalty as a roll modifier instead
         mods.push({ label: loc('SWADE.Encumbered'), value: -2 });
@@ -72,6 +73,5 @@ export async function rollRunningDie(actor: any) {
     mods.unshift({ label: `${loc('SWADE.Pace')} (${modeLabel})`, value: pace });
 
     const terms = mods.map((m) => ` ${m.value < 0 ? '-' : '+'} ${Math.abs(m.value)}[${m.label.replace(/[[\]]/g, '')}]`).join('');
-    const roll = await new Roll(`1d${running.die}[${loc('SWADE.RunningDie')}]${terms}`).evaluate();
-    return roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: loc('SWADE.Running') });
+    return new Roll(`1d${running.die}[${loc('SWADE.RunningDie')}]${terms}`).evaluate();
 }

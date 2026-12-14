@@ -38,3 +38,10 @@ export async function rollAndWait<T>(run: () => Promise<T>): Promise<T> {
     await Promise.all(ids.map(waitForMessage));
     return result;
 }
+
+/** Shows the dice of a roll that gets no chat message of its own (it is rendered into another card). */
+export async function showDice(roll: any): Promise<void> {
+    const dice3d = (game as any).dice3d;
+    if (!dice3d?.showForRoll) return;
+    await Promise.race([dice3d.showForRoll(roll, game.user, true), new Promise((resolve) => setTimeout(resolve, MAX_WAIT_MS))]);
+}

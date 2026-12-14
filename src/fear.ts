@@ -6,7 +6,7 @@ import { FEAR_MODIFIERS, fearModifierItem } from './modifiers.ts';
 import { fearAbilityUpdates, isFearAbility, postFearRequest, renderFearRequest } from './request.ts';
 import { registerFearTableSetting, updateFearTableChoices } from './table.ts';
 import { renderFearButtons } from './chat.ts';
-import { FEAR_FLAG, type FearCheckRecord, resolveFear } from './resolve.ts';
+import { FEAR_FLAG, type FearCheckRecord, registerFollowUpSetting, renderFearStep, resolveFear } from './resolve.ts';
 
 /**
  * Fear checks (can be switched off in the settings, which also removes what the module added to actors):
@@ -45,6 +45,7 @@ export function registerFearSettings() {
         onChange: () => syncAllActors(),
     });
     registerFearTableSetting();
+    registerFollowUpSetting();
 }
 
 export function fearEnabled(): boolean {
@@ -298,6 +299,7 @@ export function registerFear() {
     Hooks.on('renderActiveEffectConfig', renderFearEffectConfig);
     Hooks.on('renderChatMessageHTML', renderFearButtons);
     Hooks.on('renderChatMessageHTML', renderFearRequest);
+    Hooks.on('renderChatMessageHTML', renderFearStep);
     // Saving Better Rolls 2's world global actions rebuilds its list without ours.
     Hooks.on('updateSetting', (setting: any) => {
         if (setting.key?.startsWith('betterrolls-swade2.')) setTimeout(() => registerBr2Actions(), 0);

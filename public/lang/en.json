@@ -24,6 +24,7 @@
         "Disabled": "Fear checks are switched off in the settings of SWADE Fear Checks.",
         "NoActor": "Choose a character you own.",
         "TableMissing": "The configured Fear Table was not found; the automatic choice is used.",
+        "TableEmpty": "The Fear Table \"{table}\" has no results.",
         "Request": "{source} calls for a Fear check. Select your tokens (or none for your character) and roll.",
         "RequestAnonymous": "A Fear check is called for. Select your tokens (or none for your character) and roll.",
         "EffectFlag": "Fear checks only",
@@ -43,12 +44,43 @@
             },
             "Table": {
                 "Name": "Fear Table",
-                "Hint": "The table rolled on after a failed Fear check. Automatic: the table of the active core rules module (Pathfinder for Savage Worlds before SWADE); any other table must be chosen here. Without a table the module rolls d20 itself, applies the result and names it in chat.",
-                "Auto": "Automatic"
+                "Hint": "The table rolled on after a failed Fear check. Automatic: the Fear Table of a supported core rules module. Without a table the module rolls d20 itself, applies the result and names it in chat.",
+                "Auto": "Automatic",
+                "Groups": {
+                    "Detected": "Detected Fear Tables",
+                    "BestGuess": "Best Guess",
+                    "Other": "Other Tables"
+                }
             },
             "CustomTableEffects": {
                 "Name": "Apply the results of a custom Fear Table",
                 "Hint": "Only for a table chosen above that is not the one of a core rules module. The results are recognised by their row alone, not by their text: the table must have exactly 10 rows in the order of the core rules (Adrenaline Surge, Distracted, Vulnerable, Shaken, The Mark of Fear, Frightened, Panicked, Minor Phobia, Major Phobia, Heart Attack). This cannot be configured. Switched off, only the table's result is shown and applied by hand."
+            },
+            "FollowUp": {
+                "Name": "Follow-up rolls",
+                "Hint": "Rolls a Fear result calls for: the distance fled when Panicked, the Vigor roll and the rounds until death of a Heart Attack. Automatic: rolled one after another on the same card. Manual: each gets a card of its own with a button for the owners of the character.",
+                "auto": "Automatic",
+                "manual": "Manual (button)"
+            }
+        },
+        "Applied": "Applied effects to {name}:",
+        "Step": {
+            "flee": {
+                "Label": "Panicked: distance fled (Pace + running die)",
+                "Button": "Roll the distance fled",
+                "Outcome": "{name} flees {distance}″ away from the danger."
+            },
+            "heartVigor": {
+                "Label": "Heart Attack: Vigor roll (−2)",
+                "Button": "Roll Vigor (−2)",
+                "Success": "Success: Stunned.",
+                "Failure": "Failure: Incapacitated, rounds until death follow."
+            },
+            "heartRounds": {
+                "Label": "Heart Attack: rounds until death",
+                "Button": "Roll rounds until death",
+                "Die": "Rounds",
+                "Outcome": "{rounds} rounds until death"
             }
         }
     }
